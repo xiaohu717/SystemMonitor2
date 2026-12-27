@@ -1,0 +1,19 @@
+[Unit]
+Description=SystemMonitor Flask API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=systemmonitor
+Group=systemmonitor
+WorkingDirectory=/opt/systemmonitor/backend
+EnvironmentFile=/opt/systemmonitor/backend/.env
+ExecStart=/opt/systemmonitor/backend/.venv/bin/gunicorn --workers 2 --threads 4 --bind 127.0.0.1:5000 --access-logfile - --error-logfile - wsgi:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
